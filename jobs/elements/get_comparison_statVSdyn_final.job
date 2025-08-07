@@ -1,0 +1,17 @@
+#!/bin/bash
+
+#SBATCH --job-name=statVSdyn
+#SBATCH --output=statVSdyn_%A.out
+#SBATCH --time=06:00:00
+#SBATCH --partition=gpu_mig
+#SBATCH --gpus=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=9
+
+module load 2023
+module load Anaconda3/2023.07-2
+
+cd $HOME/eyepacs_models
+source activate train_model
+
+python -u train_elements.py --test_significance --use_lcrreg --model_tag comparison --concept_function filter_cav --alpha 2909.478600490922 --recompute_interval -1 --lcr_loss_start 0 --epochs 20 --challenger_args weight_scheduler=True recompute_interval=3 --challenger_names "Static regularization" "Dynamic Regularization" --model_tag statVSdyn --alpha_start 3.037058675790915 --alpha_end 8497.023508072074 --beta_start 1 --beta_end 0.9453186164895663

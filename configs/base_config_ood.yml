@@ -1,0 +1,59 @@
+model_name: resnet50
+starting_weights: null
+pretrained: True
+batch_size: 64
+# lr: 0.000133112160807369 
+lr: 1.0e-6
+lr_patience: 0
+# weight_decay: 1.1527987128232402e-06
+weight_decay: 1.0e-5
+patience: 20
+min_epochs: 40
+save_dir: /gpfs/home2/fsixdijkstra/eyepacs_models/models/models/ood
+seed: 42
+use_dataset_stats: true
+epochs: 50
+data_portion: 1.0
+fair_sampling: false
+path_sample_weights: class_weights_training.csv
+use_lcrreg: false
+path_concepts: null
+lcr_loss_start: 0
+alpha: 0.1
+recompute_interval: -1
+model_tag: null
+spurious_fraction: 0.0
+train_ratio: 0.6
+val_ratio: 0.2
+spurious_stochastic: false
+return_best_model: false
+test_only: false
+dataset_name: APTOS
+lcr_margin: 0.3
+beta: 1
+losstype: cosine
+also_val_nospur: false
+eureka: false
+concept_function: filter_cav
+val_every_epoch: True
+experiment_type: binary
+use_3stage: false
+stage1_epochs: 0
+stage2_epochs: 4
+stage3_epochs: 3
+cav_layer: null
+intermediate_test: false
+stage2_mult: 10
+weight_scheduler: false
+scheduler_func: linear
+alpha_start: 0.0
+alpha_end: 1.0
+beta_start: 1.0
+beta_end: 0.3
+elements: false
+optuna: false
+n_trials: 100
+spurious_fractions: [0, 25, 50, 75, 100]
+tune_mode: static
+sched_funcs: ["sin", "linear"]
+

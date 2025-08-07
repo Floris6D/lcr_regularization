@@ -1,0 +1,17 @@
+#!/bin/bash
+
+#SBATCH --job-name=ht_3stage
+#SBATCH --output=ht_3stage_%A.out
+#SBATCH --time=48:00:00
+#SBATCH --partition=gpu_mig
+#SBATCH --gpus=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=9
+
+module load 2023
+module load Anaconda3/2023.07-2
+
+cd $HOME/eyepacs_models
+source activate train_model
+
+python -u train_elements.py --model_name resnet18 --dataset_name elements --hypertune_staged --model_tag 3stage_tune --alpha 100 --cav_recomps 1 --cav_starts 0 --starting_weights $HOME/eyepacs_models/models_elements/vanilla/resnet18/vanilla/resnet18_vanilla_last.pth --stage2_epochs_list 1 10 20 30 50 --stage3_epochs_list 3 --lrs_2 1e-5 --lrs_3 1e-5

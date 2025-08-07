@@ -1,0 +1,18 @@
+#!/bin/bash
+
+#SBATCH --job-name=20e_100ci
+#SBATCH --output=20e100ci_%A.out
+#SBATCH --time=01:00:00
+#SBATCH --partition=gpu_a100
+#SBATCH --gpus=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=9
+
+module load 2023
+module load Anaconda3/2023.07-2
+
+cd $HOME/eyepacs_models
+source activate train_model
+
+python -u train_models.py --model_name resnet50 --data_dir $HOME/datasets/APTOS_prepr512 --label_file $HOME/datasets/APTOS_prepr/merged_data.csv --save_dir $HOME/eyepacs_models/models_APTOS_512 --batch_size 64 --epochs 100 --path_concepts $HOME/datasets/concepts_prepr  --spurious_fractions 0 --model_tag binary  --experiment_type binary --eureka --lr 1e-6 --weight_decay 1e-5
+python -u test_ood.py --starting_weights $HOME/eyepacs_models/models_APTOS_512/resnet50/binary/53/spurious_0.0/resnet50_binary.pth

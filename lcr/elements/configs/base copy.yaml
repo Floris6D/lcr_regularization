@@ -1,0 +1,498 @@
+dataset:
+  params:
+    allowed:
+      colors:
+      - red
+      - green
+      - blue
+      - yellow
+      - cyan
+      - magenta
+      shapes:
+      - square
+      - circle
+      - triangle
+      - plus
+      - cross
+      textures:
+      - solid
+      - spots_polka
+      - stripes_diagonal
+      - stripes_horizontal
+      - stripes_vertical
+    allowed_combinations:
+    - - square
+      - red
+      - solid
+    - - square
+      - red
+      - spots_polka
+    - - square
+      - red
+      - stripes_diagonal
+    - - square
+      - red
+      - stripes_horizontal
+    - - square
+      - red
+      - stripes_vertical
+    - - circle
+      - red
+      - solid
+    - - circle
+      - red
+      - spots_polka
+    - - circle
+      - red
+      - stripes_diagonal
+    - - circle
+      - red
+      - stripes_horizontal
+    - - circle
+      - red
+      - stripes_vertical
+    - - triangle
+      - red
+      - solid
+    - - triangle
+      - red
+      - spots_polka
+    - - triangle
+      - red
+      - stripes_diagonal
+    - - triangle
+      - red
+      - stripes_horizontal
+    - - triangle
+      - red
+      - stripes_vertical
+    - - plus
+      - red
+      - solid
+    - - plus
+      - red
+      - spots_polka
+    - - plus
+      - red
+      - stripes_diagonal
+    - - plus
+      - red
+      - stripes_horizontal
+    - - plus
+      - red
+      - stripes_vertical
+    - - cross
+      - red
+      - solid
+    - - cross
+      - red
+      - spots_polka
+    - - cross
+      - red
+      - stripes_diagonal
+    - - cross
+      - red
+      - stripes_horizontal
+    - - cross
+      - red
+      - stripes_vertical
+    - - square
+      - green
+      - solid
+    - - square
+      - green
+      - spots_polka
+    - - square
+      - green
+      - stripes_diagonal
+    - - square
+      - green
+      - stripes_horizontal
+    - - square
+      - green
+      - stripes_vertical
+    - - circle
+      - green
+      - solid
+    - - circle
+      - green
+      - spots_polka
+    - - circle
+      - green
+      - stripes_diagonal
+    - - circle
+      - green
+      - stripes_horizontal
+    - - circle
+      - green
+      - stripes_vertical
+    - - triangle
+      - green
+      - solid
+    - - triangle
+      - green
+      - spots_polka
+    - - triangle
+      - green
+      - stripes_diagonal
+    - - triangle
+      - green
+      - stripes_horizontal
+    - - triangle
+      - green
+      - stripes_vertical
+    - - plus
+      - green
+      - solid
+    - - plus
+      - green
+      - spots_polka
+    - - plus
+      - green
+      - stripes_diagonal
+    - - plus
+      - green
+      - stripes_horizontal
+    - - plus
+      - green
+      - stripes_vertical
+    - - cross
+      - green
+      - solid
+    - - cross
+      - green
+      - spots_polka
+    - - cross
+      - green
+      - stripes_diagonal
+    - - cross
+      - green
+      - stripes_horizontal
+    - - cross
+      - green
+      - stripes_vertical
+    - - square
+      - blue
+      - solid
+    - - square
+      - blue
+      - spots_polka
+    - - square
+      - blue
+      - stripes_diagonal
+    - - square
+      - blue
+      - stripes_horizontal
+    - - square
+      - blue
+      - stripes_vertical
+    - - circle
+      - blue
+      - solid
+    - - circle
+      - blue
+      - spots_polka
+    - - circle
+      - blue
+      - stripes_diagonal
+    - - circle
+      - blue
+      - stripes_horizontal
+    - - circle
+      - blue
+      - stripes_vertical
+    - - triangle
+      - blue
+      - solid
+    - - triangle
+      - blue
+      - spots_polka
+    - - triangle
+      - blue
+      - stripes_diagonal
+    - - triangle
+      - blue
+      - stripes_horizontal
+    - - triangle
+      - blue
+      - stripes_vertical
+    - - plus
+      - blue
+      - solid
+    - - plus
+      - blue
+      - spots_polka
+    - - plus
+      - blue
+      - stripes_diagonal
+    - - plus
+      - blue
+      - stripes_horizontal
+    - - plus
+      - blue
+      - stripes_vertical
+    - - cross
+      - blue
+      - solid
+    - - cross
+      - blue
+      - spots_polka
+    - - cross
+      - blue
+      - stripes_diagonal
+    - - cross
+      - blue
+      - stripes_horizontal
+    - - cross
+      - blue
+      - stripes_vertical
+    - - square
+      - yellow
+      - solid
+    - - square
+      - yellow
+      - spots_polka
+    - - square
+      - yellow
+      - stripes_diagonal
+    - - square
+      - yellow
+      - stripes_horizontal
+    - - square
+      - yellow
+      - stripes_vertical
+    - - circle
+      - yellow
+      - solid
+    - - circle
+      - yellow
+      - spots_polka
+    - - circle
+      - yellow
+      - stripes_diagonal
+    - - circle
+      - yellow
+      - stripes_horizontal
+    - - circle
+      - yellow
+      - stripes_vertical
+    - - triangle
+      - yellow
+      - solid
+    - - triangle
+      - yellow
+      - spots_polka
+    - - triangle
+      - yellow
+      - stripes_diagonal
+    - - triangle
+      - yellow
+      - stripes_horizontal
+    - - triangle
+      - yellow
+      - stripes_vertical
+    - - plus
+      - yellow
+      - solid
+    - - plus
+      - yellow
+      - spots_polka
+    - - plus
+      - yellow
+      - stripes_diagonal
+    - - plus
+      - yellow
+      - stripes_horizontal
+    - - plus
+      - yellow
+      - stripes_vertical
+    - - cross
+      - yellow
+      - solid
+    - - cross
+      - yellow
+      - spots_polka
+    - - cross
+      - yellow
+      - stripes_diagonal
+    - - cross
+      - yellow
+      - stripes_horizontal
+    - - cross
+      - yellow
+      - stripes_vertical
+    - - square
+      - cyan
+      - solid
+    - - square
+      - cyan
+      - spots_polka
+    - - square
+      - cyan
+      - stripes_diagonal
+    - - square
+      - cyan
+      - stripes_horizontal
+    - - square
+      - cyan
+      - stripes_vertical
+    - - circle
+      - cyan
+      - solid
+    - - circle
+      - cyan
+      - spots_polka
+    - - circle
+      - cyan
+      - stripes_diagonal
+    - - circle
+      - cyan
+      - stripes_horizontal
+    - - circle
+      - cyan
+      - stripes_vertical
+    - - triangle
+      - cyan
+      - solid
+    - - triangle
+      - cyan
+      - spots_polka
+    - - triangle
+      - cyan
+      - stripes_diagonal
+    - - triangle
+      - cyan
+      - stripes_horizontal
+    - - triangle
+      - cyan
+      - stripes_vertical
+    - - plus
+      - cyan
+      - solid
+    - - plus
+      - cyan
+      - spots_polka
+    - - plus
+      - cyan
+      - stripes_diagonal
+    - - plus
+      - cyan
+      - stripes_horizontal
+    - - plus
+      - cyan
+      - stripes_vertical
+    - - cross
+      - cyan
+      - solid
+    - - cross
+      - cyan
+      - spots_polka
+    - - cross
+      - cyan
+      - stripes_diagonal
+    - - cross
+      - cyan
+      - stripes_horizontal
+    - - cross
+      - cyan
+      - stripes_vertical
+    - - square
+      - magenta
+      - solid
+    - - square
+      - magenta
+      - spots_polka
+    - - square
+      - magenta
+      - stripes_diagonal
+    - - square
+      - magenta
+      - stripes_horizontal
+    - - square
+      - magenta
+      - stripes_vertical
+    - - circle
+      - magenta
+      - solid
+    - - circle
+      - magenta
+      - spots_polka
+    - - circle
+      - magenta
+      - stripes_diagonal
+    - - circle
+      - magenta
+      - stripes_horizontal
+    - - circle
+      - magenta
+      - stripes_vertical
+    - - triangle
+      - magenta
+      - solid
+    - - triangle
+      - magenta
+      - spots_polka
+    - - triangle
+      - magenta
+      - stripes_diagonal
+    - - triangle
+      - magenta
+      - stripes_horizontal
+    - - triangle
+      - magenta
+      - stripes_vertical
+    - - plus
+      - magenta
+      - solid
+    - - plus
+      - magenta
+      - spots_polka
+    - - plus
+      - magenta
+      - stripes_diagonal
+    - - plus
+      - magenta
+      - stripes_horizontal
+    - - plus
+      - magenta
+      - stripes_vertical
+    - - cross
+      - magenta
+      - solid
+    - - cross
+      - magenta
+      - spots_polka
+    - - cross
+      - magenta
+      - stripes_diagonal
+    - - cross
+      - magenta
+      - stripes_horizontal
+    - - cross
+      - magenta
+      - stripes_vertical
+    class_configs:
+    - color: null
+      shape: square
+      texture: null
+    - color: null
+      shape: circle
+      texture: null 
+    - color: null
+      shape: triangle
+      texture: null
+    - color: null
+      shape: plus
+      texture: null
+    - color: null
+      shape: cross
+      texture: null
+    dataset_kwargs:
+      element_n: 4
+      element_seed: 456
+      element_size: 64
+      element_size_delta: 16
+      img_size: 256
+      loc_seed: 789
+      n: 5000
+  target: elements.classes.ConceptElementDatasetCreator

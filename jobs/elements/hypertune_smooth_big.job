@@ -1,0 +1,17 @@
+#!/bin/bash
+
+#SBATCH --job-name=ht_smooth_big
+#SBATCH --output=ht_smooth_big%A.out
+#SBATCH --time=96:00:00
+#SBATCH --partition=gpu_mig
+#SBATCH --gpus=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=9
+
+module load 2023
+module load Anaconda3/2023.07-2
+
+cd $HOME/eyepacs_models
+source activate train_model
+
+python -u train_elements.py --hypertune_smooth --list_bs 0.5 --list_be 0 --list_as 1 2 5 10 20 50 100 --list_ae 3 5 10 20 50 100 200

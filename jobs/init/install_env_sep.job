@@ -1,0 +1,28 @@
+#!/bin/bash
+
+#SBATCH --job-name=install_env
+#SBATCH --output=install_env_%A.out
+#SBATCH --time=03:55:00
+#SBATCH --partition=gpu_mig
+#SBATCH --gpus=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=9
+
+module load 2023
+module load Anaconda3/2023.07-2
+
+cd $HOME/eyepacs_models
+
+# Create a new conda environment without solving everything at once
+#conda create -y --name train_model python=3.8
+
+# Activate environment
+source activate train_model  # or `conda activate train_model`
+
+# Install dependencies in smaller batches
+conda install -y -c conda-forge numpy pandas matplotlib tqdm pyyaml
+conda install -y -c conda-forge scikit-learn pytorch torchvision torchaudio cudatoolkit=11.3
+conda install -y -c defaults pip
+
+# Install pip dependencies separately
+pip install opencv-python albumentations tensorboard

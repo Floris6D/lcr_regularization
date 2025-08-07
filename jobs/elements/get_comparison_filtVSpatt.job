@@ -1,0 +1,17 @@
+#!/bin/bash
+
+#SBATCH --job-name=filtVSpatt
+#SBATCH --output=filtVSpatt_%A.out
+#SBATCH --time=04:00:00
+#SBATCH --partition=gpu_mig
+#SBATCH --gpus=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=9
+
+module load 2023
+module load Anaconda3/2023.07-2
+
+cd $HOME/eyepacs_models
+source activate train_model
+
+python -u train_elements.py --test_significance --use_lcrreg --model_tag comparison --alpha 200 --recompute_interval 5 --lcr_loss_start 0 --epochs 20 --challenger_args concept_function=pattern_cav --challenger_names "with filter_cav" "with pattern_cav" --model_tag filtVSpatt

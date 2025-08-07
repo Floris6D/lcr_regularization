@@ -1,0 +1,17 @@
+#!/bin/bash
+
+#SBATCH --job-name=fg_n_00
+#SBATCH --output=fg_n_00%A.out
+#SBATCH --time=02:00:00
+#SBATCH --partition=gpu_mig
+#SBATCH --gpus=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=9
+
+module load 2023
+module load Anaconda3/2023.07-2
+
+cd $HOME/eyepacs_models
+source activate train_model
+
+python train_models.py --model_name resnet50 --data_dir $HOME/datasets/FGADR-Seg-set_Release/Seg-set --label_file $HOME/datasets/FGADR-Seg-set_Release/Seg-set/DR_Seg_Grading_Label.csv --save_dir $HOME/eyepacs_models/models_FGADR --batch_size 128 --epochs 100 --path_concepts $HOME/datasets/concepts_FGADR --spurious_fraction 0.0 --model_tag Nci_00spur50 --fair_sampling --dataset_name FGADR

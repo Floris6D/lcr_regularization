@@ -1,0 +1,17 @@
+#!/bin/bash
+
+#SBATCH --job-name=filtcav_dist_optuna
+#SBATCH --output=filtcav_dist_optuna_%A.out
+#SBATCH --time=80:00:00
+#SBATCH --partition=gpu_mig
+#SBATCH --gpus=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=9
+
+module load 2023
+module load Anaconda3/2023.07-2
+
+cd $HOME/eyepacs_models
+source activate train_model
+
+python -u train_elements.py --optuna --concept_function filter_cav --losstype distance --dataset_name elements --save_dir $HOME/eyepacs_models/models_elements/optuna --model_tag filterCAV

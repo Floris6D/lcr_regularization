@@ -1,0 +1,16 @@
+#!/bin/bash
+
+#SBATCH --job-name=install_env
+#SBATCH --output=install_env_%A.out
+#SBATCH --time=1:00:00
+#SBATCH --partition=cpu
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+
+module load 2023
+module load Anaconda3/2023.07-2
+
+cd $HOME/eyepacs_models
+
+# Create the Conda environment
+conda env create -f conda_environment.yml

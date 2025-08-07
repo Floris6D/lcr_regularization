@@ -1,0 +1,17 @@
+#!/bin/bash
+
+#SBATCH --job-name=Yci_100spur50_rec3
+#SBATCH --output=Yci_100spur50_rec3_%A.out
+#SBATCH --time=05:00:00
+#SBATCH --partition=gpu_mig
+#SBATCH --gpus=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=9
+
+module load 2023
+module load Anaconda3/2023.07-2
+
+cd $HOME/eyepacs_models
+source activate train_model
+
+python train_models.py --model_name resnet50 --data_dir $HOME/datasets/APTOS --label_file $HOME/datasets/APTOS/merged_data.csv --save_dir $HOME/eyepacs_models/models_APTOS --batch_size 128 --epochs 100 --use_lcrreg --path_concepts $HOME/datasets/concepts_FGADR --lcr_loss_start 0 --alpha 0.1 --spurious_fraction 100 --model_tag Yci_100spur50_rec5 --recompute_interval 4

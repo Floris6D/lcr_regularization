@@ -1,0 +1,55 @@
+dataset:
+  params:
+    allowed:
+      colors:
+      - red
+      - green
+      - blue
+      shapes:
+      - square
+      - circle
+      textures:
+      - solid
+      - spots_polka
+      - stripes_diagonal
+    allowed_combinations:
+    - - square
+      - red
+      - stripes_diagonal
+    - - circle
+      - red
+      - solid
+    - - circle
+      - red
+      - spots_polka
+    - - square
+      - green
+      - stripes_diagonal
+    - - circle
+      - green
+      - solid
+    - - circle
+      - green
+      - spots_polka
+    - - square
+      - blue
+      - stripes_diagonal
+    - - circle
+      - blue
+      - solid
+    - - circle
+      - blue
+      - spots_polka
+    class_configs:
+    - color: red
+      shape: square
+      texture: stripes_diagonal
+    dataset_kwargs:
+      element_n: 4
+      element_seed: 456
+      element_size: 64
+      element_size_delta: 16
+      img_size: 256
+      loc_seed: 789
+      n: 5000
+  target: elements.classes.ConceptElementDatasetCreator

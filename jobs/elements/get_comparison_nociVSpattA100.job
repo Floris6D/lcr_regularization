@@ -1,0 +1,17 @@
+#!/bin/bash
+
+#SBATCH --job-name=nociVSpattA100
+#SBATCH --output=nociVSpattA100_%A.out
+#SBATCH --time=06:00:00
+#SBATCH --partition=gpu_mig
+#SBATCH --gpus=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=9
+
+module load 2023
+module load Anaconda3/2023.07-2
+
+cd $HOME/eyepacs_models
+source activate train_model
+
+python -u train_elements.py --test_significance --alpha 100 --recompute_interval 1 --lcr_loss_start 0 --epochs 20 --challenger_args use_lcrreg=True concept_function=pattern_cav --challenger_names "Vanilla" "Pattern_CAV" --model_tag nociVSpattA100 --seeds_file seeds_test.yml

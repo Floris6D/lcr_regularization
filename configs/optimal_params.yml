@@ -1,0 +1,25 @@
+filter_cav:
+  alpha: 2909.478600490922
+  lcr_loss_start: 0
+  recompute_interval: -1
+
+pattern_cav:
+  alpha: 10.952066915298628
+  lcr_loss_start: 0
+  recompute_interval: -1
+
+rcv:
+  alpha: 64.6567273071261
+  lcr_loss_start: 0
+  recompute_interval: -1
+
+filter_cav_dist:
+  alpha: 3218.982433422585
+  lcr_loss_start: 3
+  lcr_margin: 0.6937231476825206
+  recompute_interval: 1
+
+car:
+  alpha: 423.75797017244196
+  lcr_loss_start: 3
+  recompute_interval: 8

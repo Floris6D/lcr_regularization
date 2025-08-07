@@ -1,0 +1,17 @@
+#!/bin/bash
+
+#SBATCH --job-name=pattern_cav
+#SBATCH --output=pattern_cav%A.out
+#SBATCH --time=35:00:00
+#SBATCH --partition=gpu_a100
+#SBATCH --gpus=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=9
+
+module load 2023
+module load Anaconda3/2023.07-2
+
+cd $HOME/eyepacs_models
+source activate train_model
+
+python -u train_models.py  --model_tag pattern_cav --concept_function pattern_cav --use_lcrreg --spurious_fractions 0 25 50 75 100 --model_name resnet50 --data_dir $HOME/datasets/APTOS_prepr --label_file $HOME/datasets/APTOS_prepr/merged_data.csv --save_dir $HOME/eyepacs_models/baselines --batch_size 64  --path_concepts $HOME/datasets/concepts_prepr  --lr 0.00013016261389372895 --weight_decay 8.34028117006041e-05 --epochs 20 --recompute_interval -1 --alpha 189.3981269510563 --lcr_loss_start 0

@@ -1,0 +1,183 @@
+dataset:
+  params:
+    allowed:
+      colors:
+      - red
+      - green
+      - blue
+      - yellow
+      - cyan
+      - magenta
+      shapes:
+      - square
+      - circle
+      - triangle
+      - plus
+      - cross
+      textures:
+      - solid
+      - spots_polka
+      - stripes_diagonal
+      - stripes_horizontal
+      - stripes_vertical
+    allowed_combinations:
+    - - square
+      - red
+      - solid
+    - - square
+      - red
+      - spots_polka
+    - - square
+      - red
+      - stripes_diagonal
+    - - square
+      - red
+      - stripes_horizontal
+    - - square
+      - red
+      - stripes_vertical
+    - - circle
+      - red
+      - solid
+    - - circle
+      - red
+      - spots_polka
+    - - circle
+      - red
+      - stripes_diagonal
+    - - circle
+      - red
+      - stripes_horizontal
+    - - circle
+      - red
+      - stripes_vertical
+    - - plus
+      - red
+      - solid
+    - - plus
+      - red
+      - spots_polka
+    - - plus
+      - red
+      - stripes_diagonal
+    - - plus
+      - red
+      - stripes_horizontal
+    - - plus
+      - red
+      - stripes_vertical
+    - - cross
+      - red
+      - solid
+    - - cross
+      - red
+      - spots_polka
+    - - cross
+      - red
+      - stripes_diagonal
+    - - cross
+      - red
+      - stripes_horizontal
+    - - cross
+      - red
+      - stripes_vertical
+    - - triangle
+      - green
+      - solid
+    - - triangle
+      - green
+      - spots_polka
+    - - triangle
+      - green
+      - stripes_diagonal
+    - - triangle
+      - green
+      - stripes_horizontal
+    - - triangle
+      - green
+      - stripes_vertical
+    - - triangle
+      - blue
+      - solid
+    - - triangle
+      - blue
+      - spots_polka
+    - - triangle
+      - blue
+      - stripes_diagonal
+    - - triangle
+      - blue
+      - stripes_horizontal
+    - - triangle
+      - blue
+      - stripes_vertical
+    - - triangle
+      - yellow
+      - solid
+    - - triangle
+      - yellow
+      - spots_polka
+    - - triangle
+      - yellow
+      - stripes_diagonal
+    - - triangle
+      - yellow
+      - stripes_horizontal
+    - - triangle
+      - yellow
+      - stripes_vertical
+    - - triangle
+      - cyan
+      - solid
+    - - triangle
+      - cyan
+      - spots_polka
+    - - triangle
+      - cyan
+      - stripes_diagonal
+    - - triangle
+      - cyan
+      - stripes_horizontal
+    - - triangle
+      - cyan
+      - stripes_vertical
+    - - triangle
+      - magenta
+      - solid
+    - - triangle
+      - magenta
+      - spots_polka
+    - - triangle
+      - magenta
+      - stripes_diagonal
+    - - triangle
+      - magenta
+      - stripes_horizontal
+    - - triangle
+      - magenta
+      - stripes_vertical
+    class_configs:
+    - color: null
+      shape: triangle
+      texture: null
+    - color: null
+      shape: square
+      texture: null
+    - color: null
+      shape: circle
+      texture: null
+    - color: null
+      shape: plus
+      texture: null
+    - color: null
+      shape: cross
+      texture: null
+    dataset_kwargs:
+      element_n: 4
+      element_seed: 456
+      element_size: 64
+      element_size_delta: 16
+      img_size: 256
+      loc_seed: 789
+      n: 5000
+  target: elements.classes.ConceptElementDatasetCreator

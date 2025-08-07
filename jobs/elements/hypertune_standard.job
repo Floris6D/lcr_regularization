@@ -1,0 +1,17 @@
+#!/bin/bash
+
+#SBATCH --job-name=ht_standard
+#SBATCH --output=ht_standard_%A.out
+#SBATCH --time=96:00:00
+#SBATCH --partition=gpu_mig
+#SBATCH --gpus=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=9
+
+module load 2023
+module load Anaconda3/2023.07-2
+
+cd $HOME/eyepacs_models
+source activate train_model
+
+python -u train_elements.py --hypertune_standard  --alphas  0 1 5 10 50 100 200 --cav_recomps -1 1 5 10 --cav_starts 0 1 5 10

@@ -1,0 +1,19 @@
+#!/bin/bash
+
+#SBATCH --job-name=lowlr
+#SBATCH --output=lowlr_%A.out
+#SBATCH --time=06:00:00
+#SBATCH --partition=gpu_mig
+#SBATCH --gpus=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=9
+
+module load 2023
+module load Anaconda3/2023.07-2
+
+cd $HOME/eyepacs_models
+source activate train_model
+
+python train_models.py --model_name resnet50 --data_dir $HOME/datasets/APTOS --label_file $HOME/datasets/APTOS/merged_data.csv --save_dir $HOME/eyepacs_models/models_APTOS --batch_size 128 --use_lcrreg --path_concepts $HOME/datasets/concepts_v3 --lcr_loss_start 0 --spurious_fraction 50 --model_tag eureka --recompute_interval 1 --weight_scheduler --epochs 50 --lr 2e-6 --also_val_nospur --eureka --alpha_start 0.5 --alpha_end 5 --beta_end 0 --fair_sampling
+#--starting_weights $HOME/eyepacs_models/models_APTOS/resnet50/Yci_00spur50/resnet50_Yci_00spur50.pth
+#sftp://fsixdijkstra@snellius.surf.nl/gpfs/home2/fsixdijkstra/eyepacs_models/models_APTOS/resnet50/Nci_90spur_v3/resnet50_Nci_90spur_v3_last.pth
