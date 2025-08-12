@@ -12,6 +12,7 @@ from baselines.baselines_utils import get_concept_loaders
 from baselines.baselines import PCBMWrapper, LinearProbeWrapper, AuxHeadWrapper
 import numpy as np
 import random
+from utils.utils import load_args_from_yaml
 
 def seed_everything(seed: int = 42) -> None:
     random.seed(seed)
@@ -328,49 +329,54 @@ def run_training(args, validate=False, test=False, return_mixed_performance=Fals
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model_name", type=str, default="resnet50")
+    parser.add_argument("--config", type=str, default="base_config_baselines.yml", help="Path to args.yml or saved config file")
+    parser.add_argument("--model_name", type=str)
     parser.add_argument("--baseline_type", type=str, choices=["pcbm", "linear_probe", "aux_head"], required=True)
-    parser.add_argument("--starting_weights", type=str, default=None)
-    parser.add_argument("--batch_size", type=int, default=64)
-    parser.add_argument("--lr", type=float, default=1e-5)
-    
-    parser.add_argument("--weight_decay", type=float, default=1e-4)
-    parser.add_argument("--epochs", type=int, default=30)
-    parser.add_argument("--num_classes", type=int, default=5)
+    parser.add_argument("--starting_weights", type=str)
+    parser.add_argument("--batch_size", type=int)
+    parser.add_argument("--lr", type=float)
+    parser.add_argument("--weight_decay", type=float)
+    parser.add_argument("--epochs", type=int)
     parser.add_argument("--data_dir", type=str, required=True)
     parser.add_argument("--label_file", type=str, required=True)
-    parser.add_argument("--save_dir", type=str, default="models")
-    parser.add_argument("--model_tag", type=str, default=None)
-    parser.add_argument("--aux_data_dir", type=str, default=None)
-    parser.add_argument("--aux_label_file", type=str, default=None)
-    parser.add_argument("--cav_layer", type=str, default="layer4.0.downsample.0")
-    #for aux 
-    parser.add_argument("--lr_aux", type=float, default=1e-4, help="Learning rate for auxiliary heads")
-    parser.add_argument("--aux_lambda", type=float, default=1.0)
-    #onlt for pcbm
-    parser.add_argument("--epochs1", type=int, default=15, help="Number of epochs for the first stage of training")
-    parser.add_argument("--epochs2", type=int, default=10, help="Number of epochs for the second stage of training")
-    parser.add_argument("--epochs3", type=int, default=5, help="Number of epochs for the third stage of training")
-    parser.add_argument("--lr2", type=float, default=1e-4, help="Learning rate for the second stage of training")
-    parser.add_argument("--lr3", type=float, default=1e-4, help="Learning rate for the third stage of training")
-    parser.add_argument("--weight_decay2", type=float, default=1e-4, help="Weight decay for the second stage of training")
-    parser.add_argument("--weight_decay3", type=float, default=1e-4, help="Weight decay for the third stage of training")
+    parser.add_argument("--save_dir", type=str)
+    parser.add_argument("--model_tag", type=str)
+    parser.add_argument("--aux_data_dir", type=str)
+    parser.add_argument("--aux_label_file", type=str)
+    parser.add_argument("--cav_layer", type=str)
+    # for aux 
+    parser.add_argument("--lr_aux", type=float, help="Learning rate for auxiliary heads")
+    parser.add_argument("--aux_lambda", type=float)
+    # only for pcbm
+    parser.add_argument("--epochs1", type=int, help="Number of epochs for the first stage of training")
+    parser.add_argument("--epochs2", type=int, help="Number of epochs for the second stage of training")
+    parser.add_argument("--epochs3", type=int, help="Number of epochs for the third stage of training")
+    parser.add_argument("--lr2", type=float, help="Learning rate for the second stage of training")
+    parser.add_argument("--lr3", type=float, help="Learning rate for the third stage of training")
+    parser.add_argument("--weight_decay2", type=float, help="Weight decay for the second stage of training")
+    parser.add_argument("--weight_decay3", type=float, help="Weight decay for the third stage of training")
     # For dataloaders
-    parser.add_argument("--path_sample_weights", type=str, default="class_weights_training.csv", help="Path to save class weights")
-    parser.add_argument("--use_dataset_stats", type=bool, default=True, help="Whether to use dataset mean and std")
-    parser.add_argument("--fair_sampling", action="store_true", default = True, help="Whether to use fair sampling")
-    parser.add_argument("--input_size", type=int, default=224)
+    parser.add_argument("--path_sample_weights", type=str, help="Path to save class weights")
+    parser.add_argument("--use_dataset_stats", type=bool, help="Whether to use dataset mean and std")
+    parser.add_argument("--fair_sampling", action="store_true", help="Whether to use fair sampling")
+    parser.add_argument("--input_size", type=int)
     parser.add_argument("--spurious_stochastic", action="store_true")
-    parser.add_argument("--train_ratio", type=float, default=0.75)
-    parser.add_argument("--val_ratio", type=float, default=0.15)
-    parser.add_argument("--path_concepts", type=str, default=None, help="Path to concepts")
-    parser.add_argument("--spurious_fraction", type=float, default=0.0, help="Fraction of spurious feature")
-    parser.add_argument("--experiment_type", type=str, default="binary", choices=["binary", "multiclass"], help="Type of experiment: binary or multiclass")
-    parser.add_argument("--seed", type=int, default=42, help="Random seed for reproducibility")
-    parser.add_argument("--dataset_name", type=str, default="APTOS", help="Name of the dataset")
+    parser.add_argument("--train_ratio", type=float)
+    parser.add_argument("--val_ratio", type=float)
+    parser.add_argument("--path_concepts", type=str, help="Path to concepts")
+    parser.add_argument("--spurious_fraction", type=float, help="Fraction of spurious feature")
+    parser.add_argument("--experiment_type", type=str, choices=["binary", "multiclass"], help="Type of experiment: binary or multiclass")
+    parser.add_argument("--seed", type=int, help="Random seed for reproducibility")
+    parser.add_argument("--dataset_name", type=str, help="Name of the dataset")
     # Needed for compatibility
-    parser.add_argument("--elements", type= bool, default=False, help="Whether to use elements in the dataset")
-    parser.add_argument("--concept_function", type=str, default='filter_cav', help= 'used for compatibility for CAVmanager, dont need to change this')
-    parser.add_argument("--recompute_interval", type=int, default=5, help="only used for compatibility, not used in this script")
+    parser.add_argument("--elements", type=bool, help="Whether to use elements in the dataset")
+    parser.add_argument("--concept_function", type=str, help="Used for compatibility for CAVmanager, don't need to change this")
+    parser.add_argument("--recompute_interval", type=int, help="Only used for compatibility, not used in this script")
+
     args = parser.parse_args()
+    base_args = load_args_from_yaml(args.config)
+    for key, value in vars(args).items():
+        if value is not None:
+            setattr(base_args, key, value)
+    args = base_args 
     run_training(args)

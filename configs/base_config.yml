@@ -1,49 +1,56 @@
+#Training settings
 model_name: resnet50
 starting_weights: null
 pretrained: True
 batch_size: 64
-# lr: 0.000133112160807369 
 lr: 1e-6
 lr_patience: 0
-# weight_decay: 1.1527987128232402e-06
 weight_decay: 1e-5
 patience: 20
 min_epochs: 40
-save_dir: /gpfs/home2/fsixdijkstra/eyepacs_models/models/models/ood
+save_dir: #ENTER SAVE DIR
 seed: 42
 use_dataset_stats: true
 epochs: 100
 data_portion: 1.0
-fair_sampling: false
+fair_sampling: true
 path_sample_weights: class_weights_training.csv
+train_ratio: 0.6
+val_ratio: 0.2
+#test ratio is set automatically to remaining portion
+model_tag: base_config
+dataset_name: APTOS
+val_every_epoch: True
+experiment_type: binary #binarize the dataset labels, 0 to class 0, and the rest to class 1
+# LCRReg settings
 use_lcrreg: false
-path_concepts: null
+path_concepts: #ENTER PATH TO CONCEPTS
 lcr_loss_start: 0
 alpha: 100
 recompute_interval: -1
-model_tag: null
 spurious_fraction: 0.0
-train_ratio: 0.6
-val_ratio: 0.2
 spurious_stochastic: false
 return_best_model: false
 test_only: false
-dataset_name: APTOS
 lcr_margin: 0.3
 beta: 1
 losstype: cosine
 also_val_nospur: false
 eureka: false
 concept_function: filter_cav
-val_every_epoch: True
-experiment_type: binary
+spurious_fractions: [0, 25, 50, 75, 100]
+# Settings for 3-stage training
 use_3stage: false
 stage1_epochs: 0
 stage2_epochs: 4
 stage3_epochs: 3
 cav_layer: null
 intermediate_test: false
-stage2_mult: 10
+lr_2: 1e-6
+lr_3: 1e-6
+wd_2: 1e-5
+wd_3: 1e-5
+## Settings for dynamic regularuzation
 weight_scheduler: false
 scheduler_func: linear
 alpha_start: 0.0
@@ -53,7 +60,39 @@ beta_end: 0.3
 elements: false
 optuna: false
 n_trials: 100
-spurious_fractions: [0, 25, 50, 75, 100]
 tune_mode: static
 sched_funcs: ["sin", "linear"]
 
+#Settings for optuna [train_models.py]/[train_elements.py]
+optuna: false
+n_trials: 100
+tune_mode: static # can also be 'dynamic' or '3stage'
+sched_funcs: ["sin", "linear"]
+
+# Settings to gather saliency maps [train_models.py]
+saliency_maps: false
+
+
+### Settings for elements [train_elements.py]
+# For grid search 'hypertuning'
+hypertune_standard: false
+alphas: [0.2, 0.5, 1, 1.5, 2, 3]
+cav_recomps: [-1, 1, 2, 3, 10]
+cav_starts: [0, 1, 2, 5]
+
+# Run 1to1 comparison
+test_significance: false # Flag to run 1to1 comparison
+challenger_args: ["arg=value"] # In the format arg=value, for example "model_name=resnet18"
+challenger_names: ["name1", "name2"]
+seeds_file: configs/seeds/seeds.yml
+
+# Multi-model multi-experiment comparison
+compare_models: false # Flag to run multi-model comparison
+experiment_types: ["binary1concept", "binary2concept", "multiclass1concept", "multiclass3concept"]
+concept_functions: ["filter_cav", "pattern_cav", "rcv", "car"]
+save_results_dir: comparison_results
+optimal_params_file: configs/optimal_params.yml
+
+
+# Running baselines [test_ood.py]/[train_baselines.py]
+pcbmh: false # Flag to run PCBMH baseline

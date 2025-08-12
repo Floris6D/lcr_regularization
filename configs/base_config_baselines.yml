@@ -1,0 +1,39 @@
+config: base_config_baselines.yml
+model_name: resnet50
+baseline_type: pcbm  # choices: ["pcbm", "linear_probe", "aux_head"]
+starting_weights: null
+batch_size: 64
+lr: 1e-5
+weight_decay: 1e-4
+epochs: 30
+data_dir: null  # must be overwritten
+label_file: null  # must be overwritten
+save_dir: models
+model_tag: null
+aux_data_dir: null
+aux_label_file: null
+cav_layer: layer4.0.downsample.0
+lr_aux: 1e-4
+aux_lambda: 1.0
+epochs1: 15
+epochs2: 10
+epochs3: 5
+lr2: 1e-4
+lr3: 1e-4
+weight_decay2: 1e-4
+weight_decay3: 1e-4
+path_sample_weights: class_weights_training.csv
+use_dataset_stats: true
+fair_sampling: true
+input_size: 224
+spurious_stochastic: false
+train_ratio: 0.75
+val_ratio: 0.15
+path_concepts: null
+spurious_fraction: 0.0
+experiment_type: binary
+seed: 42
+dataset_name: APTOS
+elements: false
+concept_function: filter_cav
+recompute_interval: 5

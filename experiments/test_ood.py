@@ -56,8 +56,8 @@ if __name__ == "__main__":
     parser.add_argument("--model_tag", type=str, default="vanilla", help="Model tag for saving purposes, makes a subdir")
     parser.add_argument("--pcbmh", action="store_true", help="Use PCB-MH model for evaluation")
     parser.add_argument("--save_dir", type=str, default="results/ood_evaluation", help="Directory to save results")
-    parser.add_argument("--num_classes", type=int, default=2, help="Number of classes in the dataset")
     args_cli = parser.parse_args()
+    args_cli.num_classes =2 if args_cli.experiment_type == "binary" else 5
     base_args = load_args_from_yaml(args_cli.config)
     if args_cli.pcbmh:
         base_args.lr = 1e-6

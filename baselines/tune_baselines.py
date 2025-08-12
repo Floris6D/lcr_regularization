@@ -121,9 +121,6 @@ if __name__ == "__main__":
     parser.add_argument("--pcbmh", action="store_true", help="Whether to use PCBM-h model. Only relevant for PCBM baseline.")
     parser.add_argument("--starting_weights", type=str, default=None)
     parser.add_argument("--batch_size", type=int, default=64)
-    # parser.add_argument("--lr", type=float, default=1e-5)
-    # parser.add_argument("--weight_decay", type=float, default=1e-4)
-    # parser.add_argument("--epochs", type=int, default=30)
     parser.add_argument("--num_classes", type=int, default=5)
     parser.add_argument("--data_dir", type=str, required=True)
     parser.add_argument("--label_file", type=str, required=True)
@@ -136,9 +133,7 @@ if __name__ == "__main__":
     parser.add_argument("--use_lcrreg", action="store_true", help="Whether to use LCR loss")    
     parser.add_argument("--alpha", type=float, default=0, help="Weight for the LCR loss")
     # Only for pcbm
-    # parser.add_argument("--epochs1", type=int, default=15, help="Number of epochs for the first stage of training")
-    # parser.add_argument("--epochs2", type=int, default=10, help="Number of epochs for the second stage of training")
-    # parser.add_argument("--epochs3", type=int, default=5, help="Number of epochs for the third stage of training")
+    
     # For dataloaders
     parser.add_argument("--path_sample_weights", type=str, default="class_weights_training.csv", help="Path to save class weights")
     parser.add_argument("--use_dataset_stats", type=bool, default=True, help="Whether to use dataset mean and std")

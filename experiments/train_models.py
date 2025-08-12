@@ -9,6 +9,8 @@ import torch
 import numpy as np
 import pandas as pd
 
+from utils.utils import load_args_from_yaml
+
 def main_single(args, test=True, loaders = None, print_flag  =False):
     if loaders is None:
         train_loader, val_loader, test_loader = get_dataloaders(args)
@@ -58,70 +60,77 @@ def main_single(args, test=True, loaders = None, print_flag  =False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model_name", type=str, default="resnet50", help="Model to train (resnet50, resnet121, densenet, inceptionv3)")
-    parser.add_argument("--starting_weights", type=str, default=None, help="Path to starting weights, if not training from pretrained")
+    parser.add_argument("--config", type=str, default="base_config_elements.yml", help="Path to args.yml or saved config file")
+    parser.add_argument("--model_name", type=str, help="Model to train (resnet50, resnet121, densenet, inceptionv3)")
+    parser.add_argument("--starting_weights", type=str, help="Path to starting weights, if not training from pretrained")
     parser.add_argument("--pretrained", action="store_true", help="Whether to use pretrained weights")
-    parser.add_argument("--batch_size", type=int, default=64, help="Batch size") 
-    parser.add_argument("--lr", type=float, default=1e-6, help="Learning rate")
-    parser.add_argument("--lr_patience", type=int, default=0, help="Number of epochs to wait before reducing learning rate")
-    parser.add_argument("--weight_decay", type=float, default=1e-5, help="Weight decay")
-    parser.add_argument("--patience", type=int, default=20, help="Early stopping patience")
-    parser.add_argument("--min_epochs", type=int, default=40, help="Minimum number of epochs to train")
+    parser.add_argument("--batch_size", type=int, help="Batch size")
+    parser.add_argument("--lr", type=float, help="Learning rate")
+    parser.add_argument("--lr_patience", type=int, help="Number of epochs to wait before reducing learning rate")
+    parser.add_argument("--weight_decay", type=float, help="Weight decay")
+    parser.add_argument("--patience", type=int, help="Early stopping patience")
+    parser.add_argument("--min_epochs", type=int, help="Minimum number of epochs to train")
     parser.add_argument("--data_dir", type=str, required=True, help="Path to dataset")
     parser.add_argument("--label_file", type=str, required=True, help="Path to label file")
-    parser.add_argument("--save_dir", type=str, default="models", help="Directory to save models")
-    parser.add_argument("--seed", type=int, default=42, help="Random seed")
-    parser.add_argument("--use_dataset_stats", type=bool, default=True, help="Whether to use dataset mean and std")
-    parser.add_argument("--epochs", type=int, default=100, help="Number of epochs")
-    parser.add_argument("--data_portion", type=float, default=1.0, help="Fraction of data to use")
+    parser.add_argument("--save_dir", type=str, help="Directory to save models")
+    parser.add_argument("--seed", type=int, help="Random seed")
+    parser.add_argument("--use_dataset_stats", type=bool, help="Whether to use dataset mean and std")
+    parser.add_argument("--epochs", type=int, help="Number of epochs")
+    parser.add_argument("--data_portion", type=float, help="Fraction of data to use")
     parser.add_argument("--fair_sampling", action="store_true", help="Whether to use fair sampling")
-    parser.add_argument("--path_sample_weights", type=str, default="class_weights_training.csv", help="Path to save class weights")
+    parser.add_argument("--path_sample_weights", type=str, help="Path to save class weights")
     parser.add_argument("--use_lcrreg", action="store_true", help="Whether to use LCR loss")
-    parser.add_argument("--path_concepts", type=str, default=None, help="Path to concepts")
-    parser.add_argument("--lcr_loss_start", type=int, default=10, help="Epoch to start using LCR loss")
-    parser.add_argument("--alpha", type=float, default=0.05, help="Hyperparameter for  scaling LCR loss")
-    parser.add_argument("--recompute_interval", type=int, default=-1, help="Recompute cavs after every n epochs (-1) for never")
-    parser.add_argument("--model_tag", type=str, default=None, help="Tag for model name")
-    parser.add_argument("--spurious_fraction", type=float, default=0.0, help="Fraction of spurious feature")
-    parser.add_argument("--train_ratio", type=float, default=0.60, help="Ratio of training data")
-    parser.add_argument("--val_ratio", type=float, default=0.20, help="Ratio of validation data")
+    parser.add_argument("--path_concepts", type=str, help="Path to concepts")
+    parser.add_argument("--lcr_loss_start", type=int, help="Epoch to start using LCR loss")
+    parser.add_argument("--alpha", type=float, help="Hyperparameter for scaling LCR loss")
+    parser.add_argument("--recompute_interval", type=int, help="Recompute cavs after every n epochs (-1) for never")
+    parser.add_argument("--model_tag", type=str, help="Tag for model name")
+    parser.add_argument("--spurious_fraction", type=float, help="Fraction of spurious feature")
+    parser.add_argument("--train_ratio", type=float, help="Ratio of training data")
+    parser.add_argument("--val_ratio", type=float, help="Ratio of validation data")
     parser.add_argument("--spurious_stochastic", action="store_true", help="Whether to use stochastic spurious feature")
     parser.add_argument("--return_best_model", action="store_true", help="Whether to return the best model based on validation BA (otherwise returns last)")
     parser.add_argument("--test_only", action="store_true", help="Whether to only test the model")
-    parser.add_argument("--dataset_name", type=str, default="APTOS", help="Name of the dataset")
-    parser.add_argument("--lcr_margin", type=float, default=0.3, help="LCR margin")
-    parser.add_argument("--beta", type=float, default=1, help="Optional, shrink CE loss by this factor, when introducing LCR Loss")
-    parser.add_argument("--losstype", type=str, default="cosine", help="Type of loss function for ci")
+    parser.add_argument("--dataset_name", type=str, help="Name of the dataset")
+    parser.add_argument("--lcr_margin", type=float, help="LCR margin")
+    parser.add_argument("--beta", type=float, help="Optional, shrink CE loss by this factor, when introducing LCR Loss")
+    parser.add_argument("--losstype", type=str, help="Type of loss function for ci")
     parser.add_argument("--also_val_nospur", action="store_true", help="Whether to also validate on non spurious data")
     parser.add_argument("--eureka", action="store_true", help="Whether to use random correlations in second val loop")
-    parser.add_argument("--concept_function", type=str, default="filter_cav", help="Which function to use for LCR, options filter_cav, pattern_cav, rcv, car")
+    parser.add_argument("--concept_function", type=str, help="Which function to use for LCR, options filter_cav, pattern_cav, rcv, car")
     parser.add_argument("--val_every_epoch", action="store_true", help="Whether to validate every epoch")
-    parser.add_argument("--experiment_type", type=str, default="binary", help="Type of experiment (binary, multiclass)")
-    ##Only for three stage training
+    parser.add_argument("--experiment_type", type=str, help="Type of experiment (binary, multiclass)")
+    ## Only for three stage training
     parser.add_argument("--use_3stage", action="store_true", help="Whether to use three stage training")
-    parser.add_argument("--stage1_epochs", type=int, default=0, help="Number of epochs for stage 1")
-    parser.add_argument("--stage2_epochs", type=int, default=4, help="Number of epochs for stage 2")
-    parser.add_argument("--stage3_epochs", type=int, default=3, help="Number of epochs for stage 3")
-    parser.add_argument("--cav_layer", type=str, default=None, help="Layer to use for CAVs - none defaults to preset layer in model_wrappers.py")
-    parser.add_argument("--intermediate_test", action="store_true", help="Whether to test the model before post-trainign")
-    parser.add_argument("--stage2_mult", type=float, default=10, help="Multiplier for stage 2 learning rate") 
-    ##LCR scheduler, currently not compatible with 3 stage training
+    parser.add_argument("--stage1_epochs", type=int, help="Number of epochs for stage 1")
+    parser.add_argument("--stage2_epochs", type=int, help="Number of epochs for stage 2")
+    parser.add_argument("--stage3_epochs", type=int, help="Number of epochs for stage 3")
+    parser.add_argument("--cav_layer", type=str, help="Layer to use for CAVs - none defaults to preset layer in model_wrappers.py")
+    parser.add_argument("--intermediate_test", action="store_true", help="Whether to test the model before post-training")
+    parser.add_argument("--stage2_mult", type=float, help="Multiplier for stage 2 learning rate")
+    ## LCR scheduler, currently not compatible with 3 stage training
     parser.add_argument("--weight_scheduler", action="store_true", help="Whether to use LCR scheduler")
-    parser.add_argument("--scheduler_func", type=str, default="linear", help="Function to use for LCR scheduler")
-    parser.add_argument("--alpha_start", type=float, default=0.00, help="Start value for LCR scheduler")
-    parser.add_argument("--alpha_end", type=float, default=1, help="End value for LCR scheduler")
-    parser.add_argument("--beta_start", type=float, default=1, help="Start value for LCR scheduler")
-    parser.add_argument("--beta_end", type=float, default=0.3, help="End value for LCR scheduler")
+    parser.add_argument("--scheduler_func", type=str, help="Function to use for LCR scheduler")
+    parser.add_argument("--alpha_start", type=float, help="Start value for LCR scheduler")
+    parser.add_argument("--alpha_end", type=float, help="End value for LCR scheduler")
+    parser.add_argument("--beta_start", type=float, help="Start value for LCR scheduler")
+    parser.add_argument("--beta_end", type=float, help="End value for LCR scheduler")
     parser.add_argument("--elements", action="store_true", help="Whether to use elements dataset")
     # Optuna args
     parser.add_argument("--optuna", action="store_true", help="Whether to use Optuna for hyperparameter tuning")
-    parser.add_argument("--n_trials", type=int, default=100, help="Number of trials for Optuna")
-    parser.add_argument("--spurious_fractions", nargs="+", type=float, default=[0,25,50,75,100], help="List of spurious fractions to use for Optuna trials")
-    parser.add_argument("--tune_mode", type = str, default = "static", help = "static dynamic or 3stage")
-    parser.add_argument("--sched_funcs", type=str, nargs='+', default=["sin", "linear"], help="List of scheduler functions to hypertune")
-    #saliency maps
+    parser.add_argument("--n_trials", type=int, help="Number of trials for Optuna")
+    parser.add_argument("--spurious_fractions", nargs="+", type=float, help="List of spurious fractions to use for Optuna trials")
+    parser.add_argument("--tune_mode", type=str, help="static dynamic or 3stage")
+    parser.add_argument("--sched_funcs", type=str, nargs='+', help="List of scheduler functions to hypertune")
+    # saliency maps
     parser.add_argument("--saliency_maps", action="store_true", help="Whether to generate saliency maps")
+
     args = parser.parse_args()
+    base_args = load_args_from_yaml(args.config)
+    for key, value in vars(args).items():
+        if value is not None:
+            setattr(base_args, key, value)
+    args = base_args 
     args.eureka = True
     args.also_val_nospur = True
     print(f"hardcoded eureka and also_val_nospur to True")
@@ -181,11 +190,12 @@ if __name__ == "__main__":
         print(f"Results saved to {args.save_dir}/results.csv")
     else:
         all_results = {}
+        og_save_dir = args.save_dir
         for spurious_fraction in args.spurious_fractions:
             
             seed_results = []
             og_seed = args.seed
-            og_save_dir = args.save_dir
+            
             for i in range(5):  # 5 seeds for each spurious fraction, or 1 for saliency maps
                 if args.saliency_maps: break
                 args.seed += 1  # increment seed
@@ -228,7 +238,7 @@ if __name__ == "__main__":
                 args.spurious_fraction = 100.0  # Set to 100% for saliency maps
                 _,_, test_loader = get_dataloaders(args)
                 test_loader.dataset.turn_spurious_on()
-                # test_loader.dataset.reverse_collerations()
+
                 args.save_dir = f"{og_save_dir}/saliency_maps/"
 
                 generate_saliency_grad(args.starting_weights, test_loader, args, device=torch.device("cuda" if torch.cuda.is_available() else "cpu"))
